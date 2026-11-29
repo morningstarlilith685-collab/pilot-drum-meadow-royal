@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Unwritten: The Painting Trap",
+      "hasCanvas": false,
+      "bodyTextLen": 525,
+      "bodyTextHash": "c8151785a0eb18dd14886040d0b65ce33dc7aa9164fbb29a0f0ecac0b1e8cd00",
+      "bodyTextPrefix": "A GOTHIC NOVEL Unwritten The Painting Trap Some art should stay ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Unwritten: The Painting Trap",
+      "hasCanvas": false,
+      "bodyTextLen": 525,
+      "bodyTextHash": "c8151785a0eb18dd14886040d0b65ce33dc7aa9164fbb29a0f0ecac0b1e8cd00",
+      "bodyTextPrefix": "A GOTHIC NOVEL Unwritten The Painting Trap Some art should stay ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

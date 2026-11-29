@@ -1,0 +1,1716 @@
+{
+  "id": "painting-trap",
+  "shelf": {
+    "kicker": "Story No. 1 · Interactive",
+    "title": "The Painting Trap",
+    "teaser": "A girl in a painting, a Witch with a black brush, and a father on the stairs. Five endings."
+  },
+  "title": "UNWRITTEN: The Painting Trap",
+  "start": "start",
+  "echoFlags": {
+    "witch": {
+      "name": "Witch Influence",
+      "type": "int",
+      "min": 0,
+      "max": 10,
+      "start": 3
+    },
+    "father": {
+      "name": "Father's Awareness",
+      "type": "int",
+      "min": 0,
+      "max": 10,
+      "start": 0
+    },
+    "stage": {
+      "name": "Sequence Stage",
+      "type": "enum",
+      "values": [
+        "reading",
+        "chickens",
+        "growing",
+        "disappearing"
+      ],
+      "start": "reading"
+    },
+    "brush": {
+      "name": "Brush Ownership",
+      "type": "enum",
+      "values": [
+        "witch",
+        "contested",
+        "yours",
+        "destroyed"
+      ],
+      "start": "witch"
+    },
+    "locket": {
+      "name": "Locket Resonance",
+      "type": "int",
+      "min": 0,
+      "max": 5,
+      "start": 0
+    },
+    "canvas": {
+      "name": "Canvas Binding",
+      "type": "int",
+      "min": 0,
+      "max": 10,
+      "start": 2
+    },
+    "frame": {
+      "name": "(helper) Presentation",
+      "type": "enum",
+      "values": [
+        "painting",
+        "algorithm"
+      ],
+      "start": "painting",
+      "proposed": true
+    },
+    "journal": {
+      "name": "(helper) Journal found by Father",
+      "type": "enum",
+      "values": [
+        "",
+        "found"
+      ],
+      "start": ""
+    },
+    "brushSeen": {
+      "name": "(helper)",
+      "type": "enum",
+      "values": [
+        "",
+        "yes"
+      ],
+      "start": ""
+    },
+    "rushed": {
+      "name": "(helper) Sequence skipped by early save",
+      "type": "enum",
+      "values": [
+        "",
+        "yes"
+      ],
+      "start": ""
+    },
+    "rushed6": {
+      "name": "(helper)",
+      "type": "enum",
+      "values": [
+        "",
+        "yes"
+      ],
+      "start": ""
+    },
+    "needle": {
+      "name": "(helper)",
+      "type": "enum",
+      "values": [
+        "",
+        "yours"
+      ],
+      "start": ""
+    },
+    "looked7": {
+      "name": "(helper)",
+      "type": "enum",
+      "values": [
+        "",
+        "yes"
+      ],
+      "start": ""
+    }
+  },
+  "icons": {
+    "trust": {
+      "glyph": "🤝",
+      "label": "Trust"
+    },
+    "run": {
+      "glyph": "🏃",
+      "label": "Run"
+    },
+    "hide": {
+      "glyph": "🫥",
+      "label": "Hide"
+    },
+    "runHide": {
+      "glyph": "🌑",
+      "label": "Run/Hide"
+    },
+    "lookCloser": {
+      "glyph": "🔍",
+      "label": "Look Closer"
+    },
+    "question": {
+      "glyph": "❓",
+      "label": "Question"
+    },
+    "lookQuestion": {
+      "glyph": "🔎",
+      "label": "Look Closer/Question"
+    },
+    "paint": {
+      "glyph": "🖌️",
+      "label": "Paint"
+    },
+    "claim": {
+      "glyph": "🖌️",
+      "label": "Paint/Claim"
+    },
+    "stay": {
+      "glyph": "🕯️",
+      "label": "Stay"
+    },
+    "letGo": {
+      "glyph": "🕊️",
+      "label": "Let Go"
+    },
+    "showLocket": {
+      "glyph": "📿",
+      "label": "Show him the Locket"
+    },
+    "staySilent": {
+      "glyph": "🤫",
+      "label": "Stay silent"
+    },
+    "guideJournal": {
+      "glyph": "📖",
+      "label": "Guide him to the Journal"
+    },
+    "save": {
+      "glyph": "🗝️",
+      "label": "Save"
+    },
+    "saveEarly": {
+      "glyph": "🗝️",
+      "label": "Save early"
+    },
+    "interrupt": {
+      "glyph": "✋",
+      "label": "Interrupt"
+    },
+    "destroy": {
+      "glyph": "🔥",
+      "label": "Destroy"
+    },
+    "destroyBrush": {
+      "glyph": "🔥",
+      "label": "Destroy the Brush"
+    }
+  },
+  "nodes": {
+    "start": {
+      "scene": "stub",
+      "title": "UNWRITTEN: The Painting Trap",
+      "frame": "painting",
+      "p": [
+        "~ The year of walking past is already over. Tonight the book looks back.",
+        "The painting hangs at the top of the stairs: a girl in a chair by a window, a book open on her knee. Her father has walked past it every day for a year. Tonight, the girl in the painting is you, and the book in your lap is reading you back.",
+        "Choose how this story will look at you."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "reading",
+      "choices": [
+        {
+          "label": "Read it as the painting",
+          "icon": "lookCloser",
+          "t": "Read it as the painting",
+          "effects": {},
+          "set": {
+            "frame": "painting"
+          },
+          "result": [
+            "Oil, varnish, candle-smoke. The frame creaks like an old door."
+          ],
+          "proposed": true,
+          "sub": "Gothic: brush, canvas, the Witch.",
+          "to": "s3"
+        },
+        {
+          "label": "Read it through the glass",
+          "icon": "lookCloser",
+          "t": "Read it through the glass",
+          "effects": {},
+          "set": {
+            "frame": "algorithm"
+          },
+          "result": [
+            "Somewhere behind the oil, a screen hums. You don't see it yet. You will, at the end."
+          ],
+          "proposed": true,
+          "sub": "Scenes 3–6 stay the same. Scene 7 becomes the Algorithm-as-Witch version.",
+          "to": "s3"
+        }
+      ]
+    },
+    "s3": {
+      "scene": "3",
+      "title": "Encounter with the Witch",
+      "frame": "painting",
+      "p": [
+        "The paint is still wet around your wrists. You can feel it drying, slowly, the way frost takes a window.",
+        "She steps out of the dark corner of the canvas as if the corner were a doorway. Her shawl is the colour of old bruises; her hands are clean, which is the worst thing about her. In one of them she holds a brush with a handle of black wood.",
+        "» You were reading so beautifully, she says. Don't stop. A girl who reads is a girl who stays still.",
+        "The book in your lap turns its own page. The words on it are the ones you are thinking."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "reading",
+      "choices": [
+        {
+          "label": "Trust",
+          "icon": "trust",
+          "t": "Take her hand",
+          "effects": {
+            "witch": 2,
+            "canvas": 1
+          },
+          "set": {},
+          "result": [
+            "Her palm is warm, dry, patient. \"Good,\" she says, and the room relaxes around you like a held breath let out. The varnish over the window thickens. You feel safe, and you notice that you feel safe, and you cannot tell which feeling is yours."
+          ],
+          "proposed": true,
+          "to": "s4",
+          "note": "You trusted the Witch first."
+        },
+        {
+          "label": "Run",
+          "icon": "run",
+          "t": "Run for the edge of the frame",
+          "effects": {
+            "witch": -1,
+            "father": 1
+          },
+          "set": {},
+          "result": [
+            "You get three steps. The floorboards are painted; they stretch like taffy. The frame's edge comes no closer, but the gilt shivers, and on the other side of it, very faintly, a door slams in your father's house."
+          ],
+          "proposed": true,
+          "to": "s4",
+          "note": "You ran, and the house heard it."
+        },
+        {
+          "label": "Hide",
+          "icon": "hide",
+          "t": "Hide behind the curtain",
+          "effects": {
+            "canvas": 1
+          },
+          "set": {},
+          "result": [
+            "The curtain is painted too, but it folds around you. The Witch does not look for you. She only waits, and hums, and the humming goes on so long that you nearly come out to make it stop."
+          ],
+          "proposed": true,
+          "to": "s4",
+          "note": "You hid, and the canvas held you."
+        },
+        {
+          "label": "Look Closer",
+          "icon": "lookCloser",
+          "t": "Look closer at the brush",
+          "effects": {
+            "witch": -1
+          },
+          "set": {
+            "brushSeen": "yes"
+          },
+          "result": [
+            "The bristles are not hair. They are fine and pale and they move like they are breathing. Along the black handle, carved letters, worn almost flat: a name, and then another name, and then a long row of names. The newest one is still sharp."
+          ],
+          "proposed": true,
+          "to": "s4",
+          "note": "You read the names on the brush."
+        },
+        {
+          "label": "Question",
+          "icon": "question",
+          "t": "Ask her what she wants",
+          "effects": {
+            "witch": -1,
+            "locket": 1
+          },
+          "set": {},
+          "result": [
+            "\"Want?\" She seems delighted. \"I want what every painter wants. For the picture to be finished.\" She tilts her head. \"You're the only part that keeps moving.\""
+          ],
+          "proposed": true,
+          "to": "s4",
+          "note": "You asked the Witch what she wanted."
+        },
+        {
+          "label": "Paint",
+          "icon": "paint",
+          "t": "Reach for the brush",
+          "effects": {
+            "canvas": 1
+          },
+          "set": {
+            "brush": "contested"
+          },
+          "result": [
+            "Your fingers close on the handle before hers do. For a heartbeat it is yours: cold, heavy, humming. Then she lays two fingers over yours, gently, and the brush is shared, and you both know it."
+          ],
+          "proposed": true,
+          "to": "s4",
+          "note": "You touched the brush. It is contested now."
+        },
+        {
+          "label": "Stay",
+          "icon": "stay",
+          "t": "Stay in the chair and keep reading",
+          "effects": {
+            "witch": 1,
+            "canvas": 2
+          },
+          "set": {},
+          "result": [
+            "You read. The words are about a girl who was good and quiet and loved. They are lovely. They are not true. The Witch smiles the way you smile at a cat that has finally come in from the rain."
+          ],
+          "proposed": true,
+          "to": "s4",
+          "note": "You stayed, and kept reading."
+        },
+        {
+          "label": "Let Go",
+          "icon": "letGo",
+          "t": "Close the book and let it fall",
+          "effects": {
+            "canvas": -1,
+            "father": 1
+          },
+          "set": {},
+          "result": [
+            "The book hits the painted floor with a sound like a real book. The Witch's smile does not change, but the brush in her hand drips once, onto nothing. Somewhere outside the frame, someone stops on the stairs."
+          ],
+          "proposed": true,
+          "to": "s4",
+          "note": "You let the book fall."
+        }
+      ]
+    },
+    "s4": {
+      "scene": "4",
+      "title": "Search with the Father",
+      "frame": "painting",
+      "p": [
+        "He comes up the stairs with a lamp, calling your name into rooms you are not in. Grief has made him thin in the face. He stops at the painting the way he always stops, for one breath, because it reminds him of you.",
+        "From inside, his lamp is a sun. You can see him. He cannot quite see you.",
+        "[witch>=5] The Witch stands at your shoulder, watching him with professional interest.",
+        "[father>=2] He frowns at the canvas. Something about the girl in the chair is different tonight, and he does not know what."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "reading",
+      "choices": [
+        {
+          "label": "Show him the Locket",
+          "icon": "showLocket",
+          "t": "Press the locket against the canvas",
+          "effects": {
+            "father": 2,
+            "locket": 2
+          },
+          "set": {},
+          "result": [
+            "Your mother's locket is warm in your fist. You press it flat to the inside of the varnish until the gold shows through like a coin at the bottom of a well. On the other side, his breath catches. He knows that locket. He bought it."
+          ],
+          "proposed": true,
+          "to": "s5",
+          "note": "You showed your father the locket."
+        },
+        {
+          "label": "Stay silent",
+          "icon": "staySilent",
+          "t": "Stay silent",
+          "effects": {
+            "witch": 1,
+            "canvas": 1
+          },
+          "set": {},
+          "result": [
+            "You say nothing. You let him look at you and see a painting. He touches the frame, the way you would touch a sleeping child, and goes on down the hall calling a name that sounds less like yours each time."
+          ],
+          "proposed": true,
+          "to": "s5",
+          "note": "You stayed silent while he searched."
+        },
+        {
+          "label": "Guide him to the Journal",
+          "icon": "guideJournal",
+          "t": "Turn his eyes to the journal on the desk",
+          "effects": {
+            "father": 2
+          },
+          "set": {
+            "journal": "found"
+          },
+          "result": [
+            "You can move one thing: the shadow of your own hand. You lay it across the painted desk, over the painted journal, again and again until the real lamp-light catches it. He turns. On his own desk, under a week of letters, the real journal is waiting."
+          ],
+          "proposed": true,
+          "to": "s5",
+          "note": "You led your father to the journal."
+        },
+        {
+          "label": "Attempt Save early",
+          "icon": "saveEarly",
+          "t": "Beat on the canvas and call to him now",
+          "effects": {
+            "father": 1,
+            "witch": 1,
+            "canvas": 1
+          },
+          "set": {
+            "stage": "growing",
+            "rushed": "yes"
+          },
+          "result": [
+            "You throw yourself against the varnish and scream his name. The sound comes out as cracking paint. He jerks back from the frame. Behind you the Witch sighs, and the scene lurches forward like a book thumbed ahead: no time for chickens. The canvas is growing you now."
+          ],
+          "proposed": true,
+          "to": "s5",
+          "note": "You tried to be saved too early. The Sequence jumped ahead."
+        },
+        {
+          "label": "Look Closer",
+          "icon": "lookCloser",
+          "t": "Look closer at his face",
+          "effects": {
+            "locket": 1
+          },
+          "set": {},
+          "result": [
+            "Closer, he is older than he should be. There is paint on his cuff: the exact blue of the painted window. He has been touching this frame for a long time. Longer than you have been inside it."
+          ],
+          "proposed": true,
+          "to": "s5",
+          "note": "You saw paint on your father's cuff."
+        },
+        {
+          "label": "Question",
+          "icon": "question",
+          "t": "Ask the Witch why he can't see you",
+          "effects": {
+            "witch": 1,
+            "father": -1
+          },
+          "set": {},
+          "result": [
+            "\"He can,\" she says. \"He decided not to. That's what the living do with paintings.\" It sounds like a truth with something missing from the middle of it."
+          ],
+          "proposed": true,
+          "to": "s5",
+          "note": "You asked the Witch about your father."
+        },
+        {
+          "label": "Let Go",
+          "icon": "letGo",
+          "t": "Let him walk on",
+          "effects": {
+            "canvas": -1
+          },
+          "set": {},
+          "result": [
+            "You let him go without a sign. It hurts more than the paint. But the canvas loosens, just a little, as if it, too, had been holding on."
+          ],
+          "proposed": true,
+          "to": "s5",
+          "note": "You let your father walk on."
+        }
+      ]
+    },
+    "s5": {
+      "scene": "5",
+      "title": "Feeding the Chickens / Growing",
+      "frame": "painting",
+      "p": [
+        "[rushed!=yes] The painting changes. The chair is gone; you are in a painted yard with a painted apron full of grain, and chickens the colour of rust come running. This is the second picture. Feeding the Chickens.",
+        "[rushed=yes] There is no yard for you. The Sequence skipped it. You are already taller in the frame, wrists already longer, and the chickens are only a smear of rust at the edge, like a memory of a step you missed.",
+        "Each handful of grain you throw, you grow. Your sleeves end too early. Your face settles toward someone older and stiller and easier to finish.",
+        "» The third picture is Growing, the Witch says. Then the last one. Then you're done, and it's done, and everyone can rest."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "chickens",
+      "choices": [
+        {
+          "label": "Look Closer",
+          "icon": "lookCloser",
+          "t": "Look closer at the chickens",
+          "effects": {
+            "witch": -1,
+            "locket": 1
+          },
+          "set": {
+            "stage": "growing"
+          },
+          "result": [
+            "They have no shadows. One of them has a ribbon tied to its leg: a scrap of the dress you wore the day you went missing. They are not birds. They are counting."
+          ],
+          "proposed": true,
+          "to": "s6",
+          "note": "You saw what the chickens were."
+        },
+        {
+          "label": "Question",
+          "icon": "question",
+          "t": "Ask what happens in the last picture",
+          "effects": {
+            "witch": -1
+          },
+          "set": {
+            "stage": "growing"
+          },
+          "result": [
+            "\"Disappearing,\" she says, as if it were the name of a pretty colour. \"Not dying. Nothing so crude. You simply stop being someone anyone has to look for.\""
+          ],
+          "proposed": true,
+          "to": "s6",
+          "note": "You learned the last picture is Disappearing."
+        },
+        {
+          "label": "Interrupt",
+          "icon": "interrupt",
+          "t": "Stop throwing the grain",
+          "effects": {
+            "witch": -2,
+            "canvas": -1
+          },
+          "set": {
+            "stage": "chickens"
+          },
+          "result": [
+            "You close your fist on the grain. The chickens freeze mid-step. Paint runs down the yard like rain on a window. The Sequence stutters, and for a moment it cannot decide what picture you are in."
+          ],
+          "proposed": true,
+          "to": "s6",
+          "note": "You interrupted the Sequence. It stalled at the chickens."
+        },
+        {
+          "label": "Stay",
+          "icon": "stay",
+          "t": "Keep feeding them",
+          "effects": {
+            "canvas": 2,
+            "witch": 1
+          },
+          "set": {
+            "stage": "growing"
+          },
+          "result": [
+            "The rhythm is easy. The grain, the birds, the light. You grow and do not mind it. It is the kindest picture so far, which is how you know it is the most dangerous."
+          ],
+          "proposed": true,
+          "to": "s6",
+          "note": "You stayed in the yard and grew."
+        },
+        {
+          "label": "Paint",
+          "icon": "paint",
+          "t": "Paint a gate in the fence",
+          "effects": {
+            "canvas": 1,
+            "witch": -1
+          },
+          "set": {
+            "stage": "growing"
+          },
+          "result": [
+            "[brush=contested] Your half of the brush answers.",
+            "You draw a gate in the painted fence: crooked, wet, real enough to lean on. It does not open. But it is yours, and the canvas knows the difference now."
+          ],
+          "proposed": true,
+          "to": "s6",
+          "note": "You painted a gate that does not open yet."
+        },
+        {
+          "label": "Let Go",
+          "icon": "letGo",
+          "t": "Let the grain fall from your apron",
+          "effects": {
+            "canvas": -1
+          },
+          "set": {
+            "stage": "growing"
+          },
+          "result": [
+            "You untie the apron and let everything spill. The chickens take the grain and leave. The yard is very quiet. You are older now, and lighter."
+          ],
+          "proposed": true,
+          "to": "s6",
+          "note": "You let the grain fall."
+        },
+        {
+          "label": "Run/Hide",
+          "icon": "runHide",
+          "t": "Hide in the painted coop",
+          "effects": {
+            "canvas": 1,
+            "father": 1
+          },
+          "set": {
+            "stage": "growing"
+          },
+          "result": [
+            "You crouch in the coop in the straw, knees to your chin, too big for it now. Through the slats you watch the Witch look across the empty yard, not worried at all."
+          ],
+          "proposed": true,
+          "to": "s6",
+          "note": "You hid in the coop."
+        }
+      ]
+    },
+    "s6": {
+      "scene": "6",
+      "title": "Finding the Items",
+      "frame": "painting",
+      "p": [
+        "The yard folds away. You are in a painted attic you have never seen and know completely. Five things are laid out on a dust sheet, as if someone set them there for you to find, or for you not to.",
+        "A journal. A locket. A brush. A rose. A needle with a long red stitch trailing from it, sewn into the edge of the canvas itself."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "growing",
+      "next": "s6_journal",
+      "cont": "Kneel by the dust sheet"
+    },
+    "s6_journal": {
+      "scene": "6",
+      "title": "The Journal",
+      "frame": "painting",
+      "p": [
+        "The journal is your mother's handwriting, or a painting of it. The last page is a recipe for keeping a child: stillness, praise, a frame.",
+        "[journal=found] On the other side of the varnish, your father is reading the real copy. You can hear the pages."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "growing",
+      "choices": [
+        {
+          "label": "Look Closer",
+          "icon": "lookCloser",
+          "t": "Look closer at the last page",
+          "effects": {
+            "witch": -1,
+            "locket": 1
+          },
+          "set": {},
+          "result": [
+            "Under the recipe, pressed hard enough to dent the paper: *She did this to me first. Don't let her finish you.*"
+          ],
+          "proposed": true,
+          "to": "s6_locket",
+          "note": "You found your mother's warning in the journal."
+        },
+        {
+          "label": "Question",
+          "icon": "question",
+          "t": "Ask the Witch who wrote it",
+          "effects": {
+            "witch": -1
+          },
+          "set": {},
+          "result": [
+            "\"Someone who stopped moving,\" she says. \"Eventually.\""
+          ],
+          "proposed": true,
+          "to": "s6_locket",
+          "note": "You asked who wrote the journal."
+        },
+        {
+          "label": "Destroy",
+          "icon": "destroy",
+          "t": "Tear the page out",
+          "effects": {
+            "witch": -1,
+            "father": 1
+          },
+          "set": {},
+          "result": [
+            "It comes away clean. The Witch flinches, which you have never seen her do. Outside, your father's copy loses the same page, and he stares at the torn edge, and he understands that someone is answering him."
+          ],
+          "proposed": true,
+          "to": "s6_locket",
+          "note": "You tore out the recipe page."
+        },
+        {
+          "label": "Let Go",
+          "icon": "letGo",
+          "t": "Close it and set it down",
+          "effects": {
+            "canvas": -1
+          },
+          "set": {},
+          "result": [
+            "Some things you do not need to read twice."
+          ],
+          "proposed": true,
+          "to": "s6_locket",
+          "note": "You set the journal down."
+        },
+        {
+          "label": "Run/Hide",
+          "icon": "runHide",
+          "t": "Leave it and hide behind the beam",
+          "effects": {
+            "canvas": 1
+          },
+          "set": {},
+          "result": [
+            "You put the attic beam between you and the journal and do not come out until your breath sounds like yours."
+          ],
+          "proposed": true,
+          "to": "s6_locket",
+          "note": "You hid from the journal."
+        }
+      ]
+    },
+    "s6_locket": {
+      "scene": "6",
+      "title": "The Locket",
+      "frame": "painting",
+      "p": [
+        "The painted locket is the twin of the real one in your fist. When you hold them together they hum.",
+        "[locket>=3] Inside, the miniature is no longer your mother. It is your father, painted young, looking straight out at you."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "growing",
+      "choices": [
+        {
+          "label": "Look Closer",
+          "icon": "lookCloser",
+          "t": "Open both lockets",
+          "effects": {
+            "locket": 1
+          },
+          "set": {},
+          "result": [
+            "One holds your mother. One holds your father. Neither holds you. There is room, in each, for one more face."
+          ],
+          "proposed": true,
+          "to": "s6_brush",
+          "note": "You opened both lockets."
+        },
+        {
+          "label": "Paint/Claim",
+          "icon": "claim",
+          "t": "Claim the painted locket",
+          "effects": {
+            "locket": 1,
+            "canvas": 1
+          },
+          "set": {},
+          "result": [
+            "You fasten it at your throat beside the real one. Two weights. Two heartbeats. The canvas tightens around them, possessive."
+          ],
+          "proposed": true,
+          "to": "s6_brush",
+          "note": "You claimed the painted locket."
+        },
+        {
+          "label": "Stay",
+          "icon": "stay",
+          "t": "Hold them until they warm",
+          "effects": {
+            "locket": 1,
+            "father": 1
+          },
+          "set": {},
+          "result": [
+            "You sit with them until they are the same temperature as you. Somewhere a door opens. Footsteps on the stairs, fast."
+          ],
+          "proposed": true,
+          "to": "s6_brush",
+          "note": "You held the lockets until your father came running."
+        },
+        {
+          "label": "Save early",
+          "icon": "saveEarly",
+          "t": "Hold the lockets to the varnish and call him now",
+          "effects": {
+            "father": 2,
+            "witch": 1
+          },
+          "set": {
+            "stage": "disappearing",
+            "rushed6": "yes"
+          },
+          "result": [
+            "You don't wait for the other three things. You press both lockets to the inside of the canvas and call. Everything rushes: the attic goes thin as paper, and the last picture comes for you early."
+          ],
+          "proposed": true,
+          "to": "s7_gate",
+          "note": "You called for rescue before the last items were found."
+        },
+        {
+          "label": "Let Go",
+          "icon": "letGo",
+          "t": "Put the painted locket back",
+          "effects": {
+            "canvas": -1
+          },
+          "set": {},
+          "result": [
+            "Only one of them is really yours. You keep that one."
+          ],
+          "proposed": true,
+          "to": "s6_brush",
+          "note": "You left the painted locket."
+        }
+      ]
+    },
+    "s6_brush": {
+      "scene": "6",
+      "title": "The Brush",
+      "frame": "painting",
+      "p": [
+        "The black brush lies across the dust sheet as if it had been dropped mid-stroke.",
+        "[brush=contested] It turns slightly toward your hand. It remembers you.",
+        "[brushSeen=yes] The row of names on the handle is longer than it was."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "growing",
+      "choices": [
+        {
+          "label": "Look Closer",
+          "icon": "lookCloser",
+          "t": "Read the names again",
+          "effects": {
+            "witch": -1
+          },
+          "set": {
+            "brushSeen": "yes"
+          },
+          "result": [
+            "The newest name is yours. It is not finished: the last letter is only a scratch."
+          ],
+          "proposed": true,
+          "to": "s6_rose",
+          "note": "You found your own name, unfinished, on the brush."
+        },
+        {
+          "label": "Paint/Claim",
+          "icon": "claim",
+          "t": "Take the brush",
+          "effects": {
+            "witch": 1,
+            "canvas": 1
+          },
+          "set": {
+            "brush": "yours"
+          },
+          "result": [
+            "You close your hand on it. It is heavier than a brush should be, and it fits. Behind you, very quietly, the Witch says your name the way you would say the name of a thief you rather admire."
+          ],
+          "proposed": true,
+          "to": "s6_rose",
+          "note": "You claimed the brush."
+        },
+        {
+          "label": "Destroy",
+          "icon": "destroy",
+          "t": "Snap the handle",
+          "effects": {
+            "witch": -3,
+            "canvas": -1
+          },
+          "set": {
+            "brush": "destroyed"
+          },
+          "result": [
+            "It breaks like green wood, wet inside. The names spill out in the sap. Every painted thing in the attic sags an inch. The Witch does not scream. She only looks very, very old."
+          ],
+          "proposed": true,
+          "to": "s6_rose",
+          "note": "You broke the brush in the attic."
+        },
+        {
+          "label": "Question",
+          "icon": "question",
+          "t": "Ask the brush whose it is",
+          "effects": {},
+          "set": {},
+          "result": [
+            "It does not answer. But the bristles lift, very slightly, toward the Witch — and then, slower, toward you."
+          ],
+          "proposed": true,
+          "to": "s6_rose",
+          "note": "You asked the brush whose it was. (No echo change: information only.)"
+        },
+        {
+          "label": "Run/Hide",
+          "icon": "runHide",
+          "t": "Leave it and hide under the dust sheet",
+          "effects": {
+            "canvas": 1
+          },
+          "set": {},
+          "result": [
+            "Under the sheet the world is grey and soft and the brush is just a shape."
+          ],
+          "proposed": true,
+          "to": "s6_rose",
+          "note": "You hid from the brush."
+        }
+      ]
+    },
+    "s6_rose": {
+      "scene": "6",
+      "title": "The Rose",
+      "frame": "painting",
+      "p": [
+        "The rose is crimson, painted so thick it stands off the canvas. Its petals are still wet. It is the only thing in the attic that smells of anything: a real smell, garden and rain."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "growing",
+      "choices": [
+        {
+          "label": "Look Closer",
+          "icon": "lookCloser",
+          "t": "Look closer at the petals",
+          "effects": {
+            "locket": 1
+          },
+          "set": {},
+          "result": [
+            "Each petal is a tiny painted room. In one of them a girl sits in a chair, reading. In another, a man climbs a staircase with a lamp."
+          ],
+          "proposed": true,
+          "to": "s6_stitch",
+          "note": "You saw your story in the rose."
+        },
+        {
+          "label": "Question",
+          "icon": "question",
+          "t": "Ask where the rose came from",
+          "effects": {
+            "father": 1
+          },
+          "set": {},
+          "result": [
+            "\"From outside,\" says the Witch, and for once it is not a riddle. \"Someone keeps bringing them. I keep painting them in.\" Your father. Every week."
+          ],
+          "proposed": true,
+          "to": "s6_stitch",
+          "note": "You learned your father brings roses."
+        },
+        {
+          "label": "Paint",
+          "icon": "paint",
+          "t": "Paint it a stem that reaches the frame",
+          "effects": {
+            "canvas": 1,
+            "father": 1
+          },
+          "set": {},
+          "result": [
+            "[brush=destroyed] With no brush you use your finger, and the paint takes it anyway.",
+            "The stem climbs, thorned and green, all the way to the gilt."
+          ],
+          "proposed": true,
+          "to": "s6_stitch",
+          "note": "You painted the rose a stem to the frame."
+        },
+        {
+          "label": "Destroy",
+          "icon": "destroy",
+          "t": "Crush the rose",
+          "effects": {
+            "father": -1,
+            "witch": -1
+          },
+          "set": {},
+          "result": [
+            "Wet red on your palm. The real smell fades. Outside, a vase falls over."
+          ],
+          "proposed": true,
+          "to": "s6_stitch",
+          "note": "You crushed the rose."
+        },
+        {
+          "label": "Stay",
+          "icon": "stay",
+          "t": "Breathe it in and stay",
+          "effects": {
+            "canvas": 1
+          },
+          "set": {},
+          "result": [
+            "Rain and garden. For a moment you are not in a painting at all."
+          ],
+          "proposed": true,
+          "to": "s6_stitch",
+          "note": "You stayed with the rose."
+        },
+        {
+          "label": "Let Go",
+          "icon": "letGo",
+          "t": "Lay it down",
+          "effects": {
+            "canvas": -1
+          },
+          "set": {},
+          "result": [
+            "You lay it on the dust sheet like a flower on a grave that is not yours yet."
+          ],
+          "proposed": true,
+          "to": "s6_stitch",
+          "note": "You laid the rose down."
+        }
+      ]
+    },
+    "s6_stitch": {
+      "scene": "6",
+      "title": "The Stitch",
+      "frame": "painting",
+      "p": [
+        "The red thread runs from the needle into the very edge of the canvas, where the painting is sewn to its stretcher. Most of the edge is stitched. A hand's width is still open.",
+        "» That is where you go in for good, the Witch says. One more stitch."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "growing",
+      "choices": [
+        {
+          "label": "Look Closer",
+          "icon": "lookCloser",
+          "t": "Look closer at the open gap",
+          "effects": {
+            "locket": 1
+          },
+          "set": {
+            "stage": "disappearing"
+          },
+          "result": [
+            "Through the gap you can see real wood, real nails, the back of a real frame, and a strip of wallpaper from your own house."
+          ],
+          "proposed": true,
+          "to": "s7_gate",
+          "note": "You saw your house through the open stitch."
+        },
+        {
+          "label": "Question",
+          "icon": "question",
+          "t": "Ask who sews the last stitch",
+          "effects": {},
+          "set": {
+            "stage": "disappearing"
+          },
+          "result": [
+            "\"Whoever holds the needle,\" she says, and looks at your hand, and then at hers."
+          ],
+          "proposed": true,
+          "to": "s7_gate",
+          "note": "You asked who sews the last stitch. (No echo change: information only.)"
+        },
+        {
+          "label": "Paint/Claim",
+          "icon": "claim",
+          "t": "Take the needle",
+          "effects": {
+            "canvas": 2
+          },
+          "set": {
+            "stage": "disappearing",
+            "needle": "yours"
+          },
+          "result": [
+            "The needle is cold. The thread runs through your fingers like a pulse."
+          ],
+          "proposed": true,
+          "to": "s7_gate",
+          "note": "You took the needle."
+        },
+        {
+          "label": "Destroy",
+          "icon": "destroy",
+          "t": "Unpick the stitches",
+          "effects": {
+            "canvas": -2,
+            "witch": -1
+          },
+          "set": {
+            "stage": "disappearing"
+          },
+          "result": [
+            "You pull. Three stitches give. The painting breathes in through the gap, cold air, real air, and the Witch puts her hand flat on the canvas to hold it closed."
+          ],
+          "proposed": true,
+          "to": "s7_gate",
+          "note": "You unpicked the stitch."
+        },
+        {
+          "label": "Stay",
+          "icon": "stay",
+          "t": "Sit by the gap and wait",
+          "effects": {
+            "father": 1,
+            "canvas": 1
+          },
+          "set": {
+            "stage": "disappearing"
+          },
+          "result": [
+            "You sit with your back to the stretcher. Something on the other side sits down too."
+          ],
+          "proposed": true,
+          "to": "s7_gate",
+          "note": "You waited by the gap."
+        },
+        {
+          "label": "Save early",
+          "icon": "saveEarly",
+          "t": "Push your hand through the gap now",
+          "effects": {
+            "father": 2,
+            "witch": 1
+          },
+          "set": {
+            "stage": "disappearing"
+          },
+          "result": [
+            "Your fingers go through into real air. Someone grabs them, then loses them. The last picture begins."
+          ],
+          "proposed": true,
+          "to": "s7_gate",
+          "note": "You reached through the gap early."
+        },
+        {
+          "label": "Let Go",
+          "icon": "letGo",
+          "t": "Drop the needle",
+          "effects": {
+            "canvas": -1
+          },
+          "set": {
+            "stage": "disappearing"
+          },
+          "result": [
+            "It falls, trailing red, and is lost in the dust."
+          ],
+          "proposed": true,
+          "to": "s7_gate",
+          "note": "You dropped the needle."
+        },
+        {
+          "label": "Run/Hide",
+          "icon": "runHide",
+          "t": "Run from the gap",
+          "effects": {
+            "canvas": 1
+          },
+          "set": {
+            "stage": "disappearing"
+          },
+          "result": [
+            "You run, and the attic runs with you, and the last picture closes in from every edge."
+          ],
+          "proposed": true,
+          "to": "s7_gate",
+          "note": "You ran from the stitch."
+        }
+      ]
+    },
+    "s7_gate": {
+      "scene": "7",
+      "title": "Disappearing",
+      "frame": "painting",
+      "p": [
+        "You are fading at the edges."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "disappearing",
+      "next": "s7",
+      "cont": "Go on",
+      "route": [
+        {
+          "if": "frame==algorithm",
+          "to": "s7h"
+        },
+        {
+          "to": "s7"
+        }
+      ]
+    },
+    "s7": {
+      "scene": "7",
+      "title": "Final Choice at Disappearing",
+      "frame": "painting",
+      "p": [
+        "The last picture is an empty chair by a window. You are in it, and you are also the light coming through the window, and the light is going.",
+        "[father>=5] Your father is on the other side of the varnish with both hands flat on the canvas. He can see you now. He is not leaving.",
+        "[father<5] Somewhere below, a door. Footsteps that might be coming up or might be going away.",
+        "[brush==yours] The brush is in your hand.",
+        "[brush==contested] The brush is between your hand and hers.",
+        "[brush==witch] The brush is in the Witch's hand.",
+        "[brush==destroyed] There is no brush. There is only what is left of the paint.",
+        "» Last choice, the Witch says. She sounds, for the first time, uncertain."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "disappearing",
+      "choices": [
+        {
+          "label": "Save",
+          "icon": "save",
+          "t": "Reach for your father",
+          "effects": {
+            "father": 1
+          },
+          "set": {},
+          "result": [
+            "You reach. Not for the frame, not for the gap. For him."
+          ],
+          "proposed": true,
+          "outcomes": [
+            {
+              "if": "father>=5",
+              "to": "end_father"
+            },
+            {
+              "if": "locket>=4",
+              "to": "end_father"
+            },
+            {
+              "to": "end_forever"
+            }
+          ],
+          "note": "Final: Save."
+        },
+        {
+          "label": "Paint",
+          "icon": "paint",
+          "t": "Paint yourself back in",
+          "effects": {
+            "canvas": 1
+          },
+          "set": {},
+          "result": [
+            "You lift the brush and paint the one thing the Witch never painted: yourself, moving."
+          ],
+          "proposed": true,
+          "outcomes": [
+            {
+              "if": "brush==yours",
+              "to": "end_shared"
+            },
+            {
+              "to": "end_forever"
+            }
+          ],
+          "if": "brush!=destroyed",
+          "note": "Final: Paint."
+        },
+        {
+          "label": "Destroy the Brush",
+          "icon": "destroyBrush",
+          "t": "Break the brush",
+          "effects": {
+            "witch": -3
+          },
+          "set": {
+            "brush": "destroyed"
+          },
+          "result": [
+            "You break it over your knee."
+          ],
+          "proposed": true,
+          "outcomes": [
+            {
+              "if": "canvas>=7",
+              "to": "end_stitch"
+            },
+            {
+              "to": "end_unwritten"
+            }
+          ],
+          "if": "brush!=destroyed",
+          "note": "Final: Destroy the Brush."
+        },
+        {
+          "label": "Trust",
+          "icon": "trust",
+          "t": "Trust the Witch one last time",
+          "effects": {
+            "witch": 1
+          },
+          "set": {},
+          "result": [
+            "You turn to her and hold out your hand. Not because she asked. Because you chose."
+          ],
+          "proposed": true,
+          "outcomes": [
+            {
+              "if": "witch>=6",
+              "to": "end_forever"
+            },
+            {
+              "to": "end_shared"
+            }
+          ],
+          "note": "Final: Trust."
+        },
+        {
+          "label": "Stay",
+          "icon": "stay",
+          "t": "Stay in the chair",
+          "effects": {
+            "canvas": 1
+          },
+          "set": {},
+          "result": [
+            "You sit back. You let the light settle."
+          ],
+          "proposed": true,
+          "outcomes": [
+            {
+              "if": "canvas>=6",
+              "to": "end_stitch"
+            },
+            {
+              "to": "end_forever"
+            }
+          ],
+          "note": "Final: Stay."
+        },
+        {
+          "label": "Let Go",
+          "icon": "letGo",
+          "t": "Let go of the canvas",
+          "effects": {
+            "canvas": -1
+          },
+          "set": {},
+          "result": [
+            "You stop holding on to the paint."
+          ],
+          "proposed": true,
+          "outcomes": [
+            {
+              "if": "father>=5",
+              "to": "end_father"
+            },
+            {
+              "to": "end_unwritten"
+            }
+          ],
+          "note": "Final: Let Go."
+        },
+        {
+          "label": "Look Closer/Question",
+          "icon": "lookQuestion",
+          "t": "Look closer at what is left",
+          "effects": {},
+          "set": {
+            "looked7": "yes"
+          },
+          "result": [
+            "You look at the frame, the brush, the locket, the gap, and at yourself, and you see clearly what each of them is holding."
+          ],
+          "proposed": true,
+          "to": "s7_look",
+          "if": "looked7!=yes",
+          "note": "You looked closer before the last choice. (No echo change: reveals the echo readings.)"
+        }
+      ]
+    },
+    "s7_look": {
+      "scene": "7",
+      "title": "What Is Left",
+      "frame": "painting",
+      "p": [
+        "[witch>=6] The Witch's hold on you is strong. Her colours are in your skin.",
+        "[witch<6] The Witch's hold has thinned. You can see the canvas through her.",
+        "[father>=5] Your father knows. He is not searching anymore; he is waiting for you.",
+        "[father<5] Your father does not know yet that this is you.",
+        "[locket>=4] Both lockets are warm. They are pulling toward him.",
+        "[canvas>=6] The canvas has most of you. It would be easy to stay. It might be permanent.",
+        "[canvas<6] The canvas has not finished you. There is still an edge of you that is only you."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "disappearing",
+      "next": "s7",
+      "cont": "Choose"
+    },
+    "s7h": {
+      "scene": "7H",
+      "title": "Final Choice at Disappearing — The Algorithm",
+      "frame": "algorithm",
+      "p": [
+        "The varnish clears. It was never varnish. It is glass, lit from behind, and the chair by the window is a frame in a feed that scrolls and scrolls.",
+        "Under you, a number. It goes up every time someone looks and does not stop. The Witch has no face here. She is a soft voice and a hand that keeps turning the page for you.",
+        "» You're doing so well, the Algorithm says. Hold still. Stay. They love it when you stay.",
+        "Feeding the Chickens, Growing: the captions under your earlier pictures. The next caption is already written. It says Disappearing, and it is scheduled.",
+        "[father>=5] Your father is on the other side of the glass. He is not scrolling. He has stopped on you.",
+        "[father<5] Somewhere a thumb hesitates over you and moves on.",
+        "[brush==yours] The brush in your hand is a cursor now. It still works.",
+        "[brush==destroyed] The brush is gone. The feed keeps a broken icon where it was."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "disappearing",
+      "choices": [
+        {
+          "label": "Save",
+          "icon": "save",
+          "t": "Reach past the feed for your father",
+          "effects": {
+            "father": 1
+          },
+          "set": {},
+          "result": [
+            "You reach through the glass, past the count, for the one person who stopped scrolling."
+          ],
+          "proposed": true,
+          "outcomes": [
+            {
+              "if": "father>=5",
+              "to": "end_father"
+            },
+            {
+              "if": "locket>=4",
+              "to": "end_father"
+            },
+            {
+              "to": "end_forever"
+            }
+          ],
+          "note": "Final: Save."
+        },
+        {
+          "label": "Paint",
+          "icon": "paint",
+          "t": "Draw on the glass",
+          "effects": {
+            "canvas": 1
+          },
+          "set": {},
+          "result": [
+            "You take the cursor and draw something the feed did not suggest."
+          ],
+          "proposed": true,
+          "outcomes": [
+            {
+              "if": "brush==yours",
+              "to": "end_shared"
+            },
+            {
+              "to": "end_forever"
+            }
+          ],
+          "if": "brush!=destroyed",
+          "note": "Final: Paint."
+        },
+        {
+          "label": "Destroy the Brush",
+          "icon": "destroyBrush",
+          "t": "Break the brush and the stream with it",
+          "effects": {
+            "witch": -3
+          },
+          "set": {
+            "brush": "destroyed"
+          },
+          "result": [
+            "You break the brush, and the feed stutters, and the count freezes on a number that means nothing."
+          ],
+          "proposed": true,
+          "outcomes": [
+            {
+              "if": "canvas>=7",
+              "to": "end_stitch"
+            },
+            {
+              "to": "end_unwritten"
+            }
+          ],
+          "if": "brush!=destroyed",
+          "note": "Final: Destroy the Brush."
+        },
+        {
+          "label": "Trust",
+          "icon": "trust",
+          "t": "Trust the voice one last time",
+          "effects": {
+            "witch": 1
+          },
+          "set": {},
+          "result": [
+            "You answer the voice. Not because it is asking nicely. Because you choose to."
+          ],
+          "proposed": true,
+          "outcomes": [
+            {
+              "if": "witch>=6",
+              "to": "end_forever"
+            },
+            {
+              "to": "end_shared"
+            }
+          ],
+          "note": "Final: Trust."
+        },
+        {
+          "label": "Stay",
+          "icon": "stay",
+          "t": "Stay in the frame",
+          "effects": {
+            "canvas": 1
+          },
+          "set": {},
+          "result": [
+            "You hold still. The number climbs."
+          ],
+          "proposed": true,
+          "outcomes": [
+            {
+              "if": "canvas>=6",
+              "to": "end_stitch"
+            },
+            {
+              "to": "end_forever"
+            }
+          ],
+          "note": "Final: Stay."
+        },
+        {
+          "label": "Let Go",
+          "icon": "letGo",
+          "t": "Let go of the count",
+          "effects": {
+            "canvas": -1
+          },
+          "set": {},
+          "result": [
+            "You stop watching the number."
+          ],
+          "proposed": true,
+          "outcomes": [
+            {
+              "if": "father>=5",
+              "to": "end_father"
+            },
+            {
+              "to": "end_unwritten"
+            }
+          ],
+          "note": "Final: Let Go."
+        },
+        {
+          "label": "Look Closer/Question",
+          "icon": "lookQuestion",
+          "t": "Look closer at the count",
+          "effects": {},
+          "set": {
+            "looked7": "yes"
+          },
+          "result": [
+            "You look at the number, the voice, the captions, and at yourself, and see what each one is holding."
+          ],
+          "proposed": true,
+          "to": "s7h_look",
+          "if": "looked7!=yes",
+          "note": "You looked closer before the last choice. (No echo change: reveals the echo readings.)"
+        }
+      ]
+    },
+    "s7h_look": {
+      "scene": "7H",
+      "title": "What the Count Is Holding",
+      "frame": "algorithm",
+      "p": [
+        "[witch>=6] The Algorithm knows your rhythms. It is very good at keeping you.",
+        "[witch<6] The voice is thinner. You can hear the machinery under it.",
+        "[father>=5] Your father has stopped on your frame. He knows it is you.",
+        "[father<5] No one has stopped long enough to know it is you.",
+        "[locket>=4] The locket is warm against your chest. It is not on any screen.",
+        "[canvas>=6] The frame has most of you. Staying would be easy, and it might be forever.",
+        "[canvas<6] There is still a part of you the feed has not captured."
+      ],
+      "video": null,
+      "proposed": true,
+      "stage": "disappearing",
+      "next": "s7h",
+      "cont": "Choose"
+    },
+    "end_forever": {
+      "scene": "ending",
+      "kind": "end",
+      "ending": 1,
+      "title": "Ending 1 · Forever",
+      "p": [
+        "The light settles. The chair is still. In the painting at the top of the stairs, a girl reads by a window, and she is very beautiful, and she does not move again.",
+        "The Witch signs the corner. Your name on the brush is finished.",
+        "[frame==algorithm] The count goes up forever. The caption under you reads Forever, and nobody wrote it."
+      ],
+      "conditions": "Save with father<5 and locket<4; or Paint with brush!=yours; or Trust with witch>=6; or Stay with canvas<6.",
+      "video": null,
+      "proposed": true
+    },
+    "end_father": {
+      "scene": "ending",
+      "kind": "end",
+      "ending": 2,
+      "title": "Ending 2 · The Father's Echo",
+      "p": [
+        "His hands come through the varnish as if it were water. He pulls, and you come, and the paint lets go of you all at once.",
+        "But a painting needs a figure. When you turn back, there is a man in the chair by the window, young, the way he looks in the locket, smiling at you. The real one is gone from the stairs. Every so often, at night, the house hears him say your name.",
+        "[frame==algorithm] The feed loses one frame. In its place, briefly, a man's face looking back. Then the feed scrolls on, and he is not on it."
+      ],
+      "conditions": "Save with father>=5 or locket>=4; or Let Go with father>=5.",
+      "video": null,
+      "proposed": true
+    },
+    "end_unwritten": {
+      "scene": "ending",
+      "kind": "end",
+      "ending": 3,
+      "title": "Ending 3 · Unwritten",
+      "p": [
+        "The brush breaks, or you let go, and the picture comes apart around you: chair, window, chickens, attic, all running down the canvas in long wet ribbons.",
+        "You wake on the landing. The frame is empty. There is no painting, and no Witch, and nothing in the house to say there ever was. Your story is unwritten. It's yours to write now.",
+        "[frame==algorithm] The post is gone. The count is gone. A link that leads nowhere. You are outside, unmeasured."
+      ],
+      "conditions": "Destroy the Brush with canvas<7; or Let Go with father<5.",
+      "video": null,
+      "proposed": true
+    },
+    "end_stitch": {
+      "scene": "ending",
+      "kind": "end",
+      "ending": 4,
+      "title": "Ending 4 · The Stitch Complete",
+      "p": [
+        "You take the needle and close the last hand's width of the edge yourself, with the Witch inside.",
+        "Stitch by red stitch the picture seals. You are in it, and so is she, and she cannot get out to paint anyone else. Visitors say the painting looks like two women at a window. One of them is smiling.",
+        "[frame==algorithm] The feed seals around a single frame that never scrolls away: you and the voice, captioned together."
+      ],
+      "conditions": "Destroy the Brush with canvas>=7; or Stay with canvas>=6.",
+      "video": null,
+      "proposed": true
+    },
+    "end_shared": {
+      "scene": "ending",
+      "kind": "end",
+      "ending": 5,
+      "title": "Ending 5 · Shared Canvas",
+      "p": [
+        "You paint, and it does not finish you. It opens. A door in the window. A gate in the fence that finally swings.",
+        "You step out with paint still drying on your wrists, and the canvas behind you stays alive. It is not a trap anymore. It is a place you made, and you can come back.",
+        "[frame==algorithm] On the glass, in your hand, a drawing the feed did not suggest. Under it, no number at all."
+      ],
+      "conditions": "Paint with brush==yours; or Trust with witch<6.",
+      "video": null,
+      "proposed": true
+    }
+  }
+}
