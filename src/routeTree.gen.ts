@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChapterRouteImport } from './routes/chapter'
+import { Route as HooksRouteImport } from './routes/hooks'
 import { Route as RoadRouteImport } from './routes/road'
 import { Route as ScenesRouteImport } from './routes/scenes'
 import { Route as TrapRouteImport } from './routes/trap'
@@ -17,6 +19,16 @@ import { Route as TrapRouteImport } from './routes/trap'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChapterRoute = ChapterRouteImport.update({
+  id: '/chapter',
+  path: '/chapter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HooksRoute = HooksRouteImport.update({
+  id: '/hooks',
+  path: '/hooks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RoadRoute = RoadRouteImport.update({
@@ -37,12 +49,16 @@ const TrapRoute = TrapRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/chapter': typeof ChapterRoute
+  '/hooks': typeof HooksRoute
   '/road': typeof RoadRoute
   '/scenes': typeof ScenesRoute
   '/trap': typeof TrapRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/chapter': typeof ChapterRoute
+  '/hooks': typeof HooksRoute
   '/road': typeof RoadRoute
   '/scenes': typeof ScenesRoute
   '/trap': typeof TrapRoute
@@ -50,20 +66,24 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/chapter': typeof ChapterRoute
+  '/hooks': typeof HooksRoute
   '/road': typeof RoadRoute
   '/scenes': typeof ScenesRoute
   '/trap': typeof TrapRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/road' | '/scenes' | '/trap'
+  fullPaths: '/' | '/chapter' | '/hooks' | '/road' | '/scenes' | '/trap'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/road' | '/scenes' | '/trap'
-  id: '__root__' | '/' | '/road' | '/scenes' | '/trap'
+  to: '/' | '/chapter' | '/hooks' | '/road' | '/scenes' | '/trap'
+  id: '__root__' | '/' | '/chapter' | '/hooks' | '/road' | '/scenes' | '/trap'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChapterRoute: typeof ChapterRoute
+  HooksRoute: typeof HooksRoute
   RoadRoute: typeof RoadRoute
   ScenesRoute: typeof ScenesRoute
   TrapRoute: typeof TrapRoute
@@ -76,6 +96,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chapter': {
+      id: '/chapter'
+      path: '/chapter'
+      fullPath: '/chapter'
+      preLoaderRoute: typeof ChapterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hooks': {
+      id: '/hooks'
+      path: '/hooks'
+      fullPath: '/hooks'
+      preLoaderRoute: typeof HooksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/road': {
@@ -104,6 +138,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChapterRoute: ChapterRoute,
+  HooksRoute: HooksRoute,
   RoadRoute: RoadRoute,
   ScenesRoute: ScenesRoute,
   TrapRoute: TrapRoute,

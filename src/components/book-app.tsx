@@ -233,7 +233,7 @@ function Cover({
         />
         <figcaption className="flex items-baseline gap-3 border-t border-line bg-raised px-4 py-3">
           <span className="font-display text-xs tracking-widest text-gold uppercase">Trailer</span>
-          <span className="text-sm text-muted">She will never see him again.</span>
+          <span className="text-sm text-muted">Will we bring her home?</span>
         </figcaption>
       </figure>
       <img
@@ -247,8 +247,14 @@ function Cover({
         she will see him leave.
       </p>
       <Link
-        to="/scenes"
+        to="/chapter"
         className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-card bg-gold font-semibold text-bg"
+      >
+        Play Chapter One
+      </Link>
+      <Link
+        to="/scenes"
+        className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-gold text-gold"
       >
         Play the six scenes
       </Link>
@@ -276,6 +282,12 @@ function Cover({
         className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-gold text-gold"
       >
         Play The False Road
+      </Link>
+      <Link
+        to="/hooks"
+        className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-card border border-line text-fg"
+      >
+        Five hooks
       </Link>
       <Link
         to="/trap"

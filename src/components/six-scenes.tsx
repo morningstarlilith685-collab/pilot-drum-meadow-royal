@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import story from "@/lib/six-scenes.json";
+import { children } from "@/lib/children";
 
 type Choice = { letter: string; title: string; response: string; echo: string };
 type Hotspot = { name: string; detail: string };
@@ -88,6 +89,7 @@ export function SixScenes() {
   const [save, setSave] = useState<Save>(empty);
   const [ready, setReady] = useState(false);
   const [openNote, setOpenNote] = useState<string | null>(null);
+  const [casebook, setCasebook] = useState(false);
 
   useEffect(() => {
     const raw = localStorage.getItem(KEY);
@@ -128,14 +130,22 @@ export function SixScenes() {
         <p className="mt-4 text-sm text-muted">{save.notes.length} pieces of evidence kept.</p>
         <button
           type="button"
+          onClick={() => setCasebook(true)}
+          className="mt-8 inline-flex h-12 items-center rounded-card border border-gold px-5 text-gold"
+        >
+          Read the four children
+        </button>
+        <button
+          type="button"
           onClick={() => setSave(empty)}
-          className="mt-8 inline-flex h-12 items-center rounded-card bg-gold px-5 font-semibold text-bg"
+          className="mt-3 inline-flex h-12 items-center rounded-card bg-gold px-5 font-semibold text-bg"
         >
           Play it differently
         </button>
         <Link to="/" className="mt-3 block text-sm text-gold">
           Back to the book
         </Link>
+        {casebook && <Casebook chapter={scenes.length} done onClose={() => setCasebook(false)} />}
       </main>
     );
   }
@@ -166,9 +176,14 @@ export function SixScenes() {
         <Link to="/" className="text-xs tracking-widest text-muted uppercase">
           Cover
         </Link>
-        <p className="text-xs tracking-widest text-gold uppercase">
-          Scene {scene.id} / 06
-        </p>
+        <p className="text-xs tracking-widest text-gold uppercase">Scene {scene.id} / 06</p>
+        <button
+          type="button"
+          onClick={() => setCasebook(true)}
+          className="text-xs tracking-widest text-gold uppercase"
+        >
+          Children
+        </button>
       </div>
       <div className="mt-4 flex gap-1">
         {scenes.map((item, index) => (
@@ -329,6 +344,54 @@ export function SixScenes() {
           </ul>
         </section>
       )}
+
+      {casebook && <Casebook chapter={save.chapter} done={false} onClose={() => setCasebook(false)} />}
     </main>
+  );
+}
+
+function Casebook({ chapter, done, onClose }: { chapter: number; done: boolean; onClose: () => void }) {
+  return (
+    <div className="fixed inset-0 z-40 overflow-y-auto bg-black/80" role="dialog" aria-modal="true" aria-label="The four children">
+      <div className="mx-auto min-h-full max-w-2xl bg-bg px-5 py-6">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-3xl text-fg">Four children</h2>
+          <button type="button" onClick={onClose} className="text-sm text-muted">
+            Close
+          </button>
+        </div>
+        <p className="mt-3 text-sm leading-relaxed text-muted">
+          Two of them are already in the paintings. Two are proposals. None of them chose this, and none of their
+          endings is decided.
+        </p>
+        <div className="mt-6 space-y-4">
+          {children.map((child) => {
+            const met = done || chapter >= child.meetsAt;
+            return (
+              <article key={child.id} className="rounded-card border border-line px-4 py-4">
+                <p className="text-xs tracking-widest text-gold uppercase">
+                  {child.proposed ? "Proposed" : "From the paintings"}
+                </p>
+                <h3 className="font-display mt-1 text-2xl text-fg">{child.name}</h3>
+                {met ? (
+                  <>
+                    <p className="mt-3 text-sm text-gold">{child.need}</p>
+                    {child.paragraphs.map((paragraph) => (
+                      <p key={paragraph.slice(0, 24)} className="mt-3 leading-relaxed">
+                        {paragraph}
+                      </p>
+                    ))}
+                    <p className="mt-3 text-sm text-muted">Clue. {child.clue}</p>
+                    <p className="mt-2 text-sm text-fg">{child.question}</p>
+                  </>
+                ) : (
+                  <p className="mt-3 text-sm text-muted">You have not met this child. The house will not introduce them early.</p>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </div>
   );
 }
